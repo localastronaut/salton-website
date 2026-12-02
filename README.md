@@ -25,7 +25,7 @@ Open an issue, or edit `index.html` and send a pull request. Notes on wording ar
 
 ## Files
 
-- `assets/the-fire.svg`: the main graphic, traced to vector from the label print and animated with CSS only.
+- `assets/the-fire.svg`: the main graphic, traced to vector from the label print. The two players sway slowly, and on the site they move in time with whichever excerpt is playing. CSS only. The same drawing is pasted inline in `index.html` between the `FIRE` markers.
 - `assets/*-study.mp3`: 20-second working excerpts of three EP songs.
 - `index (v2, graphic version).html`: the earlier, louder layout, kept for reference.
 - `assets/fonts/`: the three typefaces from the brand kit, with their licences.
