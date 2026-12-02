@@ -57,7 +57,10 @@ section > .label{display:block;padding-bottom:12px;border-bottom:1px solid var(-
 .about p{padding-top:16px;max-width:52ch;font-size:15px;line-height:1.6}
 
 .links{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:14px}
-.links a{min-height:36px;display:inline-flex;align-items:center}
+.links{list-style:none;margin:0;padding-left:0}
+.links li,.links a{min-height:36px;display:inline-flex;align-items:center}
+.links li{color:var(--soft)}
+#links > .label{display:flex;justify-content:space-between;align-items:baseline}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:72px 0 40px;color:var(--soft);font-size:12px}
 footer .addr{user-select:all}
@@ -130,16 +133,16 @@ footer .addr{user-select:all}
   </section>
 
   <section id="links">
-    <span class="label">Links</span>
-    <nav class="links" aria-label="Elsewhere">
-      <a href="#" data-placeholder>[Spotify]</a>
-      <a href="#" data-placeholder>[Apple Music]</a>
-      <a href="#" data-placeholder>[Bandcamp]</a>
-      <a href="#" data-placeholder>[SoundCloud]</a>
-      <a href="#" data-placeholder>[YouTube]</a>
-      <a href="#" data-placeholder>[Instagram]</a>
-      <a href="#" data-placeholder>[Mailing list]</a>
-    </nav>
+    <span class="label">Links <span class="soon">Coming soon</span></span>
+    <ul class="links" aria-label="Elsewhere, coming soon">
+      <li>Spotify</li>
+      <li>Apple Music</li>
+      <li>Bandcamp</li>
+      <li>SoundCloud</li>
+      <li>YouTube</li>
+      <li>Instagram</li>
+      <li>Mailing list</li>
+    </ul>
   </section>
   </main>
 

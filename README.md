@@ -15,7 +15,7 @@ Everything in [square brackets] on the page is a placeholder. All of it is in `i
 | What | Where in `index.html` | Now |
 |---|---|---|
 | About text | `<section id="about">` | A one-line draft by Claude. Needs Brandon's own words: what SALTON is, what it sounds like, what's coming. Two or three sentences. |
-| Links | `<nav class="links">` | [Spotify], [Apple Music], [Bandcamp], [SoundCloud], [YouTube], [Instagram], [Mailing list]. Replace each `href="#"` with the real address, take the brackets off the name, and remove `data-placeholder`. Delete any that won't exist. |
+| Links | `<ul class="links">` | Marked "Coming soon" until the music is out: Spotify, Apple Music, Bandcamp, SoundCloud, YouTube, Instagram, Mailing list, as plain names. When one exists, turn its `<li>Name</li>` into `<li><a href="ADDRESS">Name</a></li>`. Delete any that won't exist, and remove the "Coming soon" tag from the heading once most are live. |
 | Show | `<section id="live">` | Feb 6, Dear Tomorrow, Release party. Needs the city, door time and a ticket link. |
 | Tracks 3 and 4 | `<section id="record">` | Let Me Go and Cadilac say "Soon" until there are excerpts. |
 
