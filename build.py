@@ -22,16 +22,17 @@ def data_uri(rel):
             buf = io.BytesIO(); im.save(buf, "JPEG", quality=80, optimize=True); raw = buf.getvalue()
         except ImportError:
             pass
-    mime = {".ttf": "font/ttf", ".mp3": "audio/mpeg", ".svg": "image/svg+xml", ".jpg": "image/jpeg"}.get(os.path.splitext(name)[1]) or mimetypes.guess_type(name)[0]
+    mime = {".ttf": "font/ttf", ".mp3": "audio/mpeg", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}.get(os.path.splitext(name)[1]) or mimetypes.guess_type(name)[0]
     return "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode())
 
-refs = sorted(set(re.findall(r'assets/[A-Za-z0-9_\-./]+\.(?:jpg|svg|ttf|mp3)', src)))
+refs = sorted(set(re.findall(r'assets/[A-Za-z0-9_\-./]+\.(?:jpg|jpeg|png|svg|ttf|mp3)', src)))
 out = src
 for r in refs:
     out = out.replace(r, data_uri(r))
 dest = os.path.join(here, "SALTON Website (single file).html")
 open(dest, "w", encoding="utf-8").write(out)
 print("embedded %d files -> %s (%.1f MB)" % (len(refs), os.path.basename(dest), len(out) / 1e6))
-if len(sys.argv) > 1:   # optional: also write just the page body, for publishing
-    frag = out[out.index("<!--SITE-->") + 11: out.index("<!--/SITE-->")].strip() + "\n"
-    open(sys.argv[1], "w", encoding="utf-8").write(frag)
+if len(sys.argv) > 1:   # optional: head plus the page, for publishing
+    head = out[out.index("<head>") + 6: out.index("</head>")].strip()
+    frag = out[out.index("<!--SITE-->") + 11: out.index("<!--/SITE-->")].strip()
+    open(sys.argv[1], "w", encoding="utf-8").write(head + "\n" + frag + "\n")
