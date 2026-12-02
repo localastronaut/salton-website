@@ -3,10 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SALTON — guitar, oud and sampler</title>
+<meta name="description" content="SALTON is guitar, oud and sampler, recorded close and left a little raw. Songs from Baja to the Salton Sea and Jacumba. EP 1 is five songs.">
+<meta name="theme-color" content="#E9D9B8">
+<meta name="color-scheme" content="light">
+<!--
+  No public domain yet. The canonical link, og:url and the share image stay
+  relative so nothing points at a made-up host. When a domain is chosen, make
+  them absolute. Most link previews ignore a relative share image.
+-->
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SALTON">
+<meta property="og:title" content="SALTON">
+<meta property="og:description" content="Guitar, oud and sampler, recorded close and left a little raw. EP 1 is five songs.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two masked players, one with a guitar and one with an oud, sit by a fire ring and an agave under a dark sun.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SALTON">
+<meta name="twitter:description" content="Guitar, oud and sampler, recorded close and left a little raw. EP 1 is five songs.">
+<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image:alt" content="Two masked players, one with a guitar and one with an oud, sit by a fire ring and an agave under a dark sun.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 <body>
 <!--SITE-->
-<title>SALTON Website Mockup</title>
 <style>
 /* One quiet column: the name, one picture, the record, the show, the links. */
 @font-face{font-family:"Salton Display";src:url("assets/fonts/display.ttf");font-weight:100 900;font-display:swap}
@@ -25,53 +52,65 @@ ol{list-style:none}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--resin)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--resin);outline-offset:4px}
-.page{max-width:720px;margin:0 auto;padding:0 20px}
-.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--resin);outline-offset:3px}
+.page{position:relative;max-width:720px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left))}
+.label{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.skip{position:absolute;left:max(12px, env(safe-area-inset-left));top:12px;padding:8px 12px;background:var(--night);color:var(--haze);z-index:3;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip:auto;clip-path:none;width:auto;height:auto;overflow:visible;outline:2px solid var(--resin);outline-offset:3px}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
-.top h1{width:132px}
-.top h1 img{width:100%;height:auto}
+.top h1{width:132px;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.top h1 img{width:100%;height:auto;aspect-ratio:5584 / 1838}
 .top nav{display:flex;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .top nav a{padding:8px 0}
 
-.hero svg{display:block;width:100%;height:auto}
+.hero{margin:0;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;overflow:hidden;aspect-ratio:3195 / 2118}
 
-section{padding:56px 0 0}
+main:focus{outline:none}
+section{padding:56px 0 0;scroll-margin-top:16px}
+section:focus{outline:none}
+h2[tabindex="-1"]:focus{outline:2px solid var(--resin);outline-offset:4px}
 section > .label{display:block;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 
 .track{position:relative;display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;border-bottom:1px solid var(--rule)}
 .track::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--water);transition:width .25s linear}
 .track .n{font-size:12px;letter-spacing:.14em;color:var(--soft)}
 .track h3,.gig .when{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:.03em;line-height:1.1}
-.play{font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:inherit;background:none;border:0;min-height:44px;padding:0 0 0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.play{font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:inherit;background:none;border:0;min-width:44px;min-height:48px;padding:12px 2px 12px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(181,98,44,.28);user-select:none}
 .play:hover,.play[aria-pressed="true"]{color:var(--resin)}
 .play svg{width:9px;height:10px;fill:currentColor;flex:none}
-.soon{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.soon{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);min-height:48px;display:inline-flex;align-items:center}
+#player{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-.gig{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;border-bottom:1px solid var(--rule)}
-.gig .tix{font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;border-bottom:0}
+.gig{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);align-items:center;column-gap:12px;min-height:56px;border-bottom:1px solid var(--rule);padding:8px 0}
+.gig:has(.tix){grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto}
+.gig .tix{font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
 
 .gig .sub{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.gig{padding:8px 0}
 .about p{padding-top:16px;max-width:52ch;font-size:15px;line-height:1.6}
+.about p + p{padding-top:.75em}
 
 .links{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:14px}
-.links a{min-height:36px;display:inline-flex;align-items:center}
+.links a{min-height:44px;display:inline-flex;align-items:center}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:72px 0 40px;color:var(--soft);font-size:12px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:72px;padding:20px 0 max(36px, env(safe-area-inset-bottom));border-top:1px solid var(--rule);color:var(--soft);font-size:12px}
 footer .addr{user-select:all}
 
-@media (max-width:520px){
-  .top nav{gap:16px}
-  .gig{grid-template-columns:minmax(0,5.5rem) minmax(0,1fr) auto}
+@media (max-width:640px){
+  .top{flex-direction:column;align-items:flex-start;gap:12px;padding:22px 0 4px}
+  .top nav{flex-wrap:wrap;gap:0 22px}
+  .top nav a{min-height:44px;display:inline-flex;align-items:center}
+  .gig{grid-template-columns:minmax(0,5.5rem) minmax(0,1fr)}
+  .gig:has(.tix){grid-template-columns:minmax(0,5.5rem) minmax(0,1fr) auto}
 }
 @media (prefers-reduced-motion:reduce){.track::after{transition:none}}
 </style>
 
 <div class="page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top" id="top">
-    <h1><img src="assets/wordmark-night-sea.svg" alt="SALTON"></h1>
+    <h1><img src="assets/wordmark-night-sea.svg" alt="SALTON" width="132" height="43"></h1>
     <nav aria-label="Primary">
       <a href="#record">Music</a>
       <a href="#live">Live</a>
@@ -80,7 +119,7 @@ footer .addr{user-select:all}
     </nav>
   </header>
 
-  <figure class="hero" style="margin:0">
+  <figure class="hero">
     <!--FIRE--><svg class="fv" viewBox="0 0 3195 2118" role="img" aria-label="Two masked players sit either side of a fire ring and an agave on a salt flat: one in a wide hat with an electric guitar, one in a headwrap with an oud, under a dark sun.">
 <style>
 .fv .ink{fill:#14303A}.fv .res{fill:#B5622C}
@@ -105,9 +144,9 @@ footer .addr{user-select:all}
 </svg><!--/FIRE-->
   </figure>
 
-  <main>
+  <main id="main" tabindex="-1">
   <section id="record">
-    <span class="label">EP 1</span>
+    <h2 class="label">EP 1</h2>
     <ol>
       <li class="track"><span class="n">01</span><h3>Muscat</h3><button class="play" type="button" data-src="assets/muscat-study.mp3" data-beat="0.828" aria-pressed="false" aria-label="Play a 20-second working excerpt of Muscat"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg><span>Play</span></button></li>
       <li class="track"><span class="n">02</span><h3>Rob the Bank</h3><button class="play" type="button" data-src="assets/rob-the-bank-study.mp3" data-beat="0.833" aria-pressed="false" aria-label="Play a 20-second working excerpt of Rob the Bank"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg><span>Play</span></button></li>
@@ -118,69 +157,118 @@ footer .addr{user-select:all}
   </section>
 
   <section id="live">
-    <span class="label">Live</span>
+    <h2 class="label">Live</h2>
     <ol>
-      <li class="gig"><span class="when">Feb 6</span><span>Dear Tomorrow<span class="sub">Release party</span></span><a class="tix" href="#" data-placeholder>[Tickets]</a></li>
+      <!-- City, door time and a ticket link are not known. Do not invent them.
+           When a real ticket URL exists, add it inside the li:
+           <a class="tix" href="https://...">Tickets</a> -->
+      <li class="gig"><time class="when">Feb 6</time><span>Dear Tomorrow<span class="sub">Release party</span></span></li>
     </ol>
   </section>
 
   <section id="about" class="about">
-    <span class="label">About</span>
-    <p>SALTON is desert psych made with a guitar, an oud and a sampler. EP 1 is five songs and it is on the way.</p>
+    <h2 class="label">About</h2>
+    <!-- DRAFT for Brandon. Replace this with his own words. Not marked on the page. -->
+    <p>SALTON is guitar, oud and sampler, recorded close and left a little raw, so the room stays in the take. The songs lean toward jazz and run from the water at Baja, through the dust of the Salton Sea, to the hot springs at Jacumba. They are about heartbreak, travel, food, languages and what is true; EP 1 is five songs, and it is on the way.</p>
   </section>
 
   <section id="links">
-    <span class="label">Links</span>
+    <h2 class="label">Links</h2>
     <nav class="links" aria-label="Elsewhere">
-      <a href="#" data-placeholder>[Spotify]</a>
-      <a href="#" data-placeholder>[Apple Music]</a>
-      <a href="#" data-placeholder>[Bandcamp]</a>
-      <a href="#" data-placeholder>[SoundCloud]</a>
-      <a href="#" data-placeholder>[YouTube]</a>
-      <a href="#" data-placeholder>[Instagram]</a>
-      <a href="#" data-placeholder>[Mailing list]</a>
+      <!-- Add a link only when the address is real. Nothing is on streaming yet,
+           and there is no mailing-list address:
+           Spotify, Apple Music, Bandcamp, SoundCloud, YouTube, mailing list. -->
+      <a href="https://www.instagram.com/salton.fm/" target="_blank" rel="noopener noreferrer" title="@salton.fm">Instagram</a>
+      <a href="mailto:saltonofthesea@gmail.com">Email</a>
     </nav>
   </section>
   </main>
 
   <footer>
-    <span class="addr">saltonofthesea@gmail.com</span>
+    <a class="addr" href="mailto:saltonofthesea@gmail.com">saltonofthesea@gmail.com</a>
     <span>&copy; SALTON</span>
   </footer>
 </div>
+<audio id="player" preload="none" playsinline webkit-playsinline></audio>
 
 <script>
 (function () {
   document.querySelectorAll("[data-placeholder]").forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); });
   });
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll('a[href^="#"]:not([data-placeholder])').forEach(function (a) {
     a.addEventListener("click", function (e) {
       var target = document.getElementById(a.getAttribute("href").slice(1));
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      var heading = target.querySelector("h2") || target;
+      if (heading.getAttribute("tabindex") === null) heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
     });
   });
-  var audio = new Audio();
-  audio.preload = "none";
+
+  var audio = document.getElementById("player");
   var current = null;
   var playIcon = "M0 0l11 6-11 6z", pauseIcon = "M0 0h4v12H0zM7 0h4v12H7z";
+  function titleOf(btn) {
+    var heading = btn.closest(".track").querySelector("h3");
+    return heading ? heading.textContent : "this song";
+  }
   function show(btn, playing) {
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
     btn.querySelector("span").textContent = playing ? "Pause" : "Play";
     btn.querySelector("path").setAttribute("d", playing ? pauseIcon : playIcon);
+    btn.setAttribute("aria-label", (playing ? "Pause" : "Play") + " a 20-second working excerpt of " + titleOf(btn));
   }
-  function reset(btn) { if (!btn) return; show(btn, false); btn.closest(".track").style.setProperty("--p", 0); }
+  function reset(btn) {
+    if (!btn) return;
+    show(btn, false);
+    btn.closest(".track").style.setProperty("--p", "0");
+  }
+  function session(btn) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: titleOf(btn),
+        artist: "SALTON",
+        album: "EP 1"
+      });
+    } catch (e) {}
+  }
   document.querySelectorAll(".play").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (current === btn && !audio.paused) { audio.pause(); show(btn, false); return; }
-      if (current !== btn) { reset(current); audio.src = btn.getAttribute("data-src"); current = btn; }
-      audio.play().then(function () { show(btn, true); }).catch(function () { reset(btn); current = null; });
+      if (current === btn && !audio.paused) {
+        audio.pause();
+        show(btn, false);
+        return;
+      }
+      if (current !== btn) {
+        reset(current);
+        current = btn;
+        audio.src = btn.getAttribute("data-src");
+      } else if (audio.ended) {
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+      var pending = btn;
+      var attempt = audio.play();
+      if (attempt && attempt.then) {
+        attempt.then(function () {
+          if (current !== pending) return;
+          show(pending, true);
+          session(pending);
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (current === pending) { reset(pending); current = null; }
+        });
+      }
     });
   });
   audio.addEventListener("timeupdate", function () {
-    if (current && audio.duration) current.closest(".track").style.setProperty("--p", (audio.currentTime / audio.duration).toFixed(4));
+    if (current && audio.duration && isFinite(audio.duration)) {
+      current.closest(".track").style.setProperty("--p", (audio.currentTime / audio.duration).toFixed(4));
+    }
   });
   var fire = document.querySelector(".fv");
   function vibe(on) {
@@ -189,9 +277,14 @@ footer .addr{user-select:all}
     else fire.style.removeProperty("--beat");
     fire.classList.toggle("on", !!on);
   }
-  audio.addEventListener("playing", function () { vibe(true); });
+  audio.addEventListener("playing", function () { vibe(true); if (current) show(current, true); });
   audio.addEventListener("pause", function () { vibe(false); });
-  audio.addEventListener("ended", function () { reset(current); current = null; });
+  audio.addEventListener("ended", function () { reset(current); current = null; vibe(false); });
+  audio.addEventListener("error", function () {
+    if (!current) return;
+    reset(current);
+    current = null;
+  });
 })();
 </script>
 <!--/SITE-->
