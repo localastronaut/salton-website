@@ -1,0 +1,5 @@
+Google Fonts / SIL Open Font License; license files included.
+https://github.com/google/fonts/tree/main/ofl/bigshoulders
+https://github.com/google/fonts/tree/main/ofl/instrumentserif
+https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+Big Shoulders is the bundled current family used to implement the condensed display direction.
