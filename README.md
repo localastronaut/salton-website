@@ -14,12 +14,12 @@ Open `SALTON Website (single file).html` in any browser. Everything is embedded 
 - Email: saltonofthesea@gmail.com
 - Track titles, left exactly as they were: Muscat, Rob the Bank, Let Me Go, Cadilac, All I Know.
 - Twenty-second excerpts for Muscat, Rob the Bank, and All I Know.
+- About: the three paragraphs in `<section id="about">`. Brandon approved this text.
 
 ## What still needs Brandon
 
 | What | Where in `index.html` | Now |
 |---|---|---|
-| About | `<section id="about">` | A draft of three sentences, for him to replace with his own words. The page does not label it as a draft. |
 | Streaming and the mailing list | `<nav class="links">` | Not on the page. Nothing is on streaming yet, and there is no mailing-list address. A comment there names Spotify, Apple Music, Bandcamp, SoundCloud, YouTube, and the mailing list. Add an `<a>` only when the URL is real. No brackets, no `href="#"`. |
 | Show | `<section id="live">` | Feb 6, Dear Tomorrow, release party. No city, no door time, no ticket link. Do not invent them. When a real ticket URL exists, add `<a class="tix" href="THE_URL">Tickets</a>` inside the listing. |
 | Tracks 3 and 4 | `<section id="record">` | Let Me Go and Cadilac say "Soon" until there are excerpts. |
